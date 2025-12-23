@@ -1,0 +1,169 @@
+
+
+
+
+
+
+## Request Post method:
+http://localhost:8181/ws
+
+Request Body:
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:tns="http://www.example.com/bankloan/soap">
+<soapenv:Header/>
+<soapenv:Body>
+<tns:addLoanRequest>
+<tns:applicantName>Reza Mohammadi</tns:applicantName>
+<tns:nationalId>1234567890</tns:nationalId>
+<tns:amount>100000000</tns:amount>
+</tns:addLoanRequest>
+</soapenv:Body>
+</soapenv:Envelope>
+
+
+Response Body:
+
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+<SOAP-ENV:Header/>
+<SOAP-ENV:Body>
+<ns2:addLoanResponse xmlns:ns2="http://www.example.com/bankloan/soap">
+<ns2:serviceStatus>
+<ns2:statusCode>SUCCESS</ns2:statusCode>
+<ns2:message>Loan Application Received Successfully</ns2:message>
+</ns2:serviceStatus>
+<ns2:loanInfo>
+<ns2:loanId>2</ns2:loanId>
+<ns2:applicantName>Reza Mohammadi</ns2:applicantName>
+<ns2:amount>1.0E8</ns2:amount>
+<ns2:status>PENDING</ns2:status>
+</ns2:loanInfo>
+</ns2:addLoanResponse>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+
+
+
+## getLoanById : post method
+http://localhost:8181/ws
+
+Request Body:
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:tns="http://www.example.com/bankloan/soap">
+<soapenv:Header/>
+<soapenv:Body>
+
+      <tns:getLoanByIdRequest>
+         <tns:loanId>1</tns:loanId>
+      </tns:getLoanByIdRequest>
+
+</soapenv:Body>
+</soapenv:Envelope>
+
+
+Response Body :
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+<SOAP-ENV:Header/>
+<SOAP-ENV:Body>
+<ns2:getLoanByIdResponse xmlns:ns2="http://www.example.com/bankloan/soap">
+<ns2:loanInfo>
+<ns2:loanId>1</ns2:loanId>
+<ns2:applicantName>Reza Mohammadi</ns2:applicantName>
+<ns2:amount>1.0E8</ns2:amount>
+<ns2:status>PENDING</ns2:status>
+</ns2:loanInfo>
+</ns2:getLoanByIdResponse>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+
+
+
+## Delete loan
+Request Body:
+
+
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:tns="http://www.example.com/bankloan/soap">
+<soapenv:Header/>
+<soapenv:Body>
+<tns:deleteLoanRequest>
+<tns:loanId>1</tns:loanId>
+</tns:deleteLoanRequest>
+</soapenv:Body>
+</soapenv:Envelope>
+
+
+## Get a list of one person's loans
+Request Body:
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:tns="http://www.example.com/bankloan/soap">
+<soapenv:Header/>
+<soapenv:Body>
+<tns:getAllLoansByNationalIdRequest>
+<tns:nationalId>0012345678</tns:nationalId>
+</tns:getAllLoansByNationalIdRequest>
+</soapenv:Body>
+</soapenv:Envelope>
+
+
+## Loan Approval (Update)
+Request Body:
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:tns="http://www.example.com/bankloan/soap">
+<soapenv:Header/>
+<soapenv:Body>
+<tns:updateLoanStatusRequest>
+<tns:loanId>1</tns:loanId>
+<tns:isApproved>true</tns:isApproved>
+</tns:updateLoanStatusRequest>
+</soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+
+## for security soap
+request input:
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://www.example.com/bankloan/soap"
+                  xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+   <soapenv:Header>
+      <wsse:Security>
+         <wsse:UsernameToken>
+            <wsse:Username>admin</wsse:Username>
+            <wsse:Password>admin123</wsse:Password>
+         </wsse:UsernameToken>
+      </wsse:Security>
+   </soapenv:Header>
+
+   <soapenv:Body>
+      <tns:getLoanByIdRequest>
+         <tns:loanId>1</tns:loanId>
+      </tns:getLoanByIdRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+response :
+
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+    <SOAP-ENV:Header/>
+    <SOAP-ENV:Body>
+        <ns2:getLoanByIdResponse xmlns:ns2="http://www.example.com/bankloan/soap">
+            <ns2:loanInfo>
+                <ns2:loanId>1</ns2:loanId>
+                <ns2:applicantName>Reza Mohammadi</ns2:applicantName>
+                <ns2:amount>1.0E8</ns2:amount>
+                <ns2:status>PENDING</ns2:status>
+            </ns2:loanInfo>
+        </ns2:getLoanByIdResponse>
+    </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+
+
+

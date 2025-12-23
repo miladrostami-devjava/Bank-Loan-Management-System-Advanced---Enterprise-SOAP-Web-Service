@@ -1,0 +1,108 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://www.example.com/bankloan/soap"
+           targetNamespace="http://www.example.com/bankloan/soap"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="loanInfo">
+        <xs:sequence>
+            <xs:element name="loanId" type="xs:long"/>
+            <xs:element name="applicantName" type="xs:string"/>
+            <xs:element name="amount" type="xs:double"/>
+            <xs:element name="status" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="addLoanRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="applicantName" type="xs:string"/>
+                <xs:element name="nationalId" type="xs:string"/>
+                <xs:element name="amount" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="addLoanResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:serviceStatus"/>
+                <xs:element name="loanInfo" type="tns:loanInfo"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="serviceStatus">
+        <xs:sequence>
+            <xs:element name="statusCode" type="xs:string"/>
+            <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="getLoanByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getLoanByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanInfo" type="tns:loanInfo"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:element name="updateLoanStatusRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+                <xs:element name="isApproved" type="xs:boolean"/> </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="updateLoanStatusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:serviceStatus"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="deleteLoanRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="deleteLoanResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:serviceStatus"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getAllLoansByNationalIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nationalId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getAllLoansByNationalIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanInfo" type="tns:loanInfo" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+
+</xs:schema>
